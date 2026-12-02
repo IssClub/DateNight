@@ -161,7 +161,7 @@ async function savePat() {
 async function saveTokenToGitHub(pat) {
   try {
     const infoRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
-      headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github.v3+json' }
+      headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json' }
     });
     if (!infoRes.ok) { setStatus('Token שמור מקומית ✓'); return; }
     const info = await infoRes.json();
@@ -174,7 +174,7 @@ async function saveTokenToGitHub(pat) {
     });
     const saveRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
       method: 'PUT',
-      headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+      headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
       body
     });
     setStatus(saveRes.ok ? 'Token שמור ✓ (מסונכרן לכל המכשירים)' : 'Token שמור מקומית ✓');
@@ -188,7 +188,9 @@ async function init() {
   document.getElementById('sub-label').textContent = `${scenarioId} / סשן ${sessionIdx + 1}`;
 
   try {
-    const apiRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`);
+    const pat = getPat();
+    const apiHeaders = pat ? { Authorization: 'Bearer ' + pat } : {};
+    const apiRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, { headers: apiHeaders });
     const apiInfo = await apiRes.json();
     currentSha = apiInfo.sha;
     currentMeta = JSON.parse(decodeURIComponent(escape(atob(apiInfo.content.replace(/\n/g, '')))));
@@ -229,7 +231,7 @@ async function doSave() {
   try {
     // Get current file sha
     const infoRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
-      headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github.v3+json' }
+      headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json' }
     });
     if (!infoRes.ok) throw new Error('שגיאת GitHub ' + infoRes.status);
     const info = await infoRes.json();
@@ -249,7 +251,7 @@ async function doSave() {
     });
     const saveRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
       method: 'PUT',
-      headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+      headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
       body
     });
     if (!saveRes.ok) throw new Error('שגיאת שמירה ' + saveRes.status);
