@@ -5366,12 +5366,12 @@ function ItemScreen({
   editToast && React.createElement("div", {
     style: { position: "fixed", top: 60, left: "50%", transform: "translateX(-50%)", background: "#333", color: "#e8c98a", borderRadius: 10, padding: "8px 18px", fontSize: 14, zIndex: 20000, pointerEvents: "none", whiteSpace: "nowrap" }
   }, "🔗 לינק הועתק"), /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 13, color: "#888", marginBottom: 8, lineHeight: 1.6 }
+    style: { fontSize: 13, color: "#888", marginBottom: 8, lineHeight: 1.6, whiteSpace: "pre-wrap" }
   }, "👗 ", getEffIdea(pickedIdea, pickedSessionIdx).outfit), /*#__PURE__*/React.createElement("div", {
     onClick: () => setCaptionExpanded(e => !e),
     style: { cursor: "pointer", WebkitTapHighlightColor: "transparent" }
   }, /*#__PURE__*/React.createElement("div", {
-    style: { fontSize: 14, color: "#ddd", lineHeight: 1.7, ...(captionExpanded ? {} : { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }) }
+    style: { fontSize: 14, color: "#ddd", lineHeight: 1.7, whiteSpace: "pre-wrap", ...(captionExpanded ? {} : { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }) }
   }, "💋 ", getEffIdea(pickedIdea, pickedSessionIdx).scene), /*#__PURE__*/React.createElement("div", {
     style: { color: "#aaa", fontSize: 13, fontWeight: "bold", marginTop: 4 }
   }, captionExpanded ? "הצג פחות" : "...עוד")), /*#__PURE__*/React.createElement("div", {
