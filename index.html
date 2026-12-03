@@ -389,7 +389,7 @@ body.positions-open #positions-book-overlay {
   <div id="modal-root"></div>
 
 <script>
-const BUILD_TS = "03.12.26 14:14";
+const BUILD_TS = "03.12.26 14:23";
 const {
   useState,
   useCallback,
@@ -2491,6 +2491,12 @@ function DateNight() {
     setGenreFilter(null);
   };
   const tryBiometricAuth = async () => {
+    if (localStorage.getItem("dn_adult_lock") === "0") {
+      setSkippedCat(true);
+      setSelectedSubcat("adults");
+      setView("subcat");
+      return;
+    }
     if (localStorage.getItem("dn_bio_id")) {
       try {
         if (!(await biometricAvailable())) throw new Error();
@@ -2525,7 +2531,7 @@ function DateNight() {
     setView("category");
   };
   const goSubcat = sub => {
-    if (sub === "adults") {
+    if (sub === "adults" && localStorage.getItem("dn_adult_lock") !== "0") {
       setPasswordTarget(sub);
       setShowPasswordModal(true);
       return;
@@ -8003,6 +8009,7 @@ function SettingsScreen({
   const [faceMsg, setFaceMsg] = useState("");
   const [histMsg, setHistMsg] = useState("");
   const [appLock, setAppLock] = useState(() => localStorage.getItem("dn_app_lock") === "1");
+  const [adultLock, setAdultLock] = useState(() => localStorage.getItem("dn_adult_lock") !== "0");
   const [showPwdForm, setShowPwdForm] = useState(false);
   const [privacyUnlocked, setPrivacyUnlocked] = useState(false);
   const [privacyInput, setPrivacyInput] = useState("");
@@ -8203,6 +8210,10 @@ function SettingsScreen({
     setAppLock(val);
     localStorage.setItem("dn_app_lock", val ? "1" : "0");
   };
+  const handleAdultLockToggle = val => {
+    setAdultLock(val);
+    localStorage.setItem("dn_adult_lock", val ? "1" : "0");
+  };
   return React.createElement("div", {
     style: {
       minHeight: "100vh",
@@ -8329,7 +8340,7 @@ function SettingsScreen({
       fontSize: 13,
       fontFamily: FONT_SANS
     }
-  }, privacyMsg)) : null) : React.createElement(React.Fragment, null, row(React.createElement(React.Fragment, null, rowLabel("שינוי סיסמת 18+", pwdMsg || "הגדר סיסמה חדשה לאזור המבוגרים"), actionBtn(showPwdForm ? "ביטול" : "שנה", () => {
+  }, privacyMsg)) : null) : React.createElement(React.Fragment, null, row(React.createElement(React.Fragment, null, rowLabel("נעילת אזור 18+", adultLock ? "דורש סיסמה לכניסה לאזור המבוגרים" : "כניסה חופשית לאזור המבוגרים"), toggle(adultLock, handleAdultLockToggle))), row(React.createElement(React.Fragment, null, rowLabel("שינוי סיסמת 18+", pwdMsg || "הגדר סיסמה חדשה לאזור המבוגרים"), actionBtn(showPwdForm ? "ביטול" : "שנה", () => {
     setShowPwdForm(f => !f);
     setPwdMsg("");
   }))), showPwdForm ? row(React.createElement("div", {
