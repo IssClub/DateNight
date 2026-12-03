@@ -389,7 +389,7 @@ body.positions-open #positions-book-overlay {
   <div id="modal-root"></div>
 
 <script>
-const BUILD_TS = "03.12.26 14:23";
+const BUILD_TS = "03.12.26 14:32";
 const {
   useState,
   useCallback,
@@ -8340,7 +8340,10 @@ function SettingsScreen({
       fontSize: 13,
       fontFamily: FONT_SANS
     }
-  }, privacyMsg)) : null) : React.createElement(React.Fragment, null, row(React.createElement(React.Fragment, null, rowLabel("נעילת אזור 18+", adultLock ? "דורש סיסמה לכניסה לאזור המבוגרים" : "כניסה חופשית לאזור המבוגרים"), toggle(adultLock, handleAdultLockToggle))), row(React.createElement(React.Fragment, null, rowLabel("שינוי סיסמת 18+", pwdMsg || "הגדר סיסמה חדשה לאזור המבוגרים"), actionBtn(showPwdForm ? "ביטול" : "שנה", () => {
+  }, privacyMsg)) : null) : React.createElement(React.Fragment, null, row(React.createElement(React.Fragment, null, rowLabel("נעילת אזור 18+", adultLock ? "דורש סיסמה לכניסה לאזור המבוגרים" : "כניסה חופשית לאזור המבוגרים"), React.createElement(Toggle, {
+    value: adultLock,
+    onChange: handleAdultLockToggle
+  }))), row(React.createElement(React.Fragment, null, rowLabel("שינוי סיסמת 18+", pwdMsg || "הגדר סיסמה חדשה לאזור המבוגרים"), actionBtn(showPwdForm ? "ביטול" : "שנה", () => {
     setShowPwdForm(f => !f);
     setPwdMsg("");
   }))), showPwdForm ? row(React.createElement("div", {
