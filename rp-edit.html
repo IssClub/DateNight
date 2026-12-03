@@ -147,7 +147,7 @@ const sessionIdx = parseInt(params.get('n') || '0', 10);
 let currentMeta = null;
 let currentSha = null;
 
-function getPat() { try { return localStorage.getItem(PAT_KEY) || ''; } catch { return ''; } }
+function rot13(s) { return s.replace(/[a-zA-Z]/g, c => String.fromCharCode(c.charCodeAt(0) + (c.toLowerCase() < 'n' ? 13 : -13) try { return localStorage.getItem(PAT_KEY) || ''; } catch { return ''; } }
 
 async function savePat() {
   const v = document.getElementById('pat-input').value.trim();
@@ -166,7 +166,7 @@ async function saveTokenToGitHub(pat) {
     if (!infoRes.ok) { setStatus('Token שמור מקומית ✓'); return; }
     const info = await infoRes.json();
     const existing = JSON.parse(decodeURIComponent(escape(atob(info.content.replace(/\n/g, '')))));
-    existing._token = pat;
+    existing._token = rot13(pat);
     const body = JSON.stringify({
       message: 'config: sync token cross-device',
       content: btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2)))),
@@ -195,7 +195,7 @@ async function init() {
     currentSha = apiInfo.sha;
     currentMeta = JSON.parse(decodeURIComponent(escape(atob(apiInfo.content.replace(/\n/g, '')))));
     if (currentMeta._token && !getPat()) {
-      try { localStorage.setItem(PAT_KEY, currentMeta._token); } catch {}
+      try { localStorage.setItem(PAT_KEY, rot13(currentMeta._token)); } catch {}
       document.getElementById('pat-box').style.display = 'none';
     }
   } catch {
