@@ -389,7 +389,7 @@ body.positions-open #positions-book-overlay {
   <div id="modal-root"></div>
 
 <script>
-const BUILD_TS = "06.12.26 01:08";
+const BUILD_TS = "06.12.26 01:20";
 const {
   useState,
   useCallback,
@@ -5604,32 +5604,34 @@ function ItemScreen({
   };
   const playVideo = url => {
     const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;';
+    wrapper.style.cssText = 'position:fixed;inset:0;z-index:99998;background:#000;display:flex;align-items:center;justify-content:center;';
     const video = document.createElement('video');
     video.src = url;
     video.controls = true;
     video.style.cssText = 'width:100%;height:100%;object-fit:contain;';
+    wrapper.appendChild(video);
+    document.body.appendChild(wrapper);
     const closeBtn = document.createElement('button');
     closeBtn.textContent = '✕';
-    closeBtn.style.cssText = 'position:absolute;top:16px;right:16px;z-index:2;background:rgba(0,0,0,0.75);border:none;border-radius:50%;width:48px;height:48px;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;';
-    closeBtn.onclick = () => {
-      if (document.fullscreenElement) document.exitFullscreen();
+    closeBtn.style.cssText = 'position:fixed;top:max(16px,env(safe-area-inset-top,16px));right:16px;z-index:99999;background:rgba(0,0,0,0.75);border:none;border-radius:50%;width:52px;height:52px;color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+    document.body.appendChild(closeBtn);
+    const cleanup = () => {
       video.pause();
       wrapper.remove();
+      closeBtn.remove();
+      screen.orientation?.unlock?.();
     };
-    wrapper.appendChild(video);
-    wrapper.appendChild(closeBtn);
-    document.body.appendChild(wrapper);
-    wrapper.requestFullscreen?.().then(() => {
-      screen.orientation?.lock?.('landscape').catch(() => {});
-    }).catch(() => {});
+    closeBtn.onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();else cleanup();
+    };
     document.addEventListener('fullscreenchange', function onExit() {
       if (!document.fullscreenElement) {
-        video.pause();
-        wrapper.remove();
+        cleanup();
         document.removeEventListener('fullscreenchange', onExit);
       }
     });
+    screen.orientation?.lock?.('landscape').catch(() => {});
+    wrapper.requestFullscreen?.().catch(() => {});
   };
   const saveEdit = () => {
     try {
