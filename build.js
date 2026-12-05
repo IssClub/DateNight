@@ -102,22 +102,28 @@ if (fs.existsSync(rpDir)) {
       .map(f => `img/roleplay/${scenario}/${f}`);
     if (subDirs.length > 0) {
       // Multiple sessions: numbered subfolders 1/, 2/, 3/...
-      const sessions = subDirs
-        .filter(d => /^\d+$/.test(d))
-        .sort((a, b) => parseInt(a) - parseInt(b))
-        .map(d => fs.readdirSync(path.join(scenarioPath, d))
-          .filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f))
-          .sort()
-          .map(f => `img/roleplay/${scenario}/${d}/${f}`)
-        )
-        .filter(s => s.length > 0);
+      const numberedDirs = subDirs.filter(d => /^\d+$/.test(d)).sort((a, b) => parseInt(a) - parseInt(b));
+      const sessions = [];
+      numberedDirs.forEach(d => {
+        const dirFiles = fs.readdirSync(path.join(scenarioPath, d));
+        const photos = dirFiles.filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f)).sort().map(f => `img/roleplay/${scenario}/${d}/${f}`);
+        if (photos.length > 0) {
+          const sIdx = sessions.length;
+          sessions.push(photos);
+          const mp4 = dirFiles.find(f => /\.mp4$/i.test(f));
+          if (mp4) {
+            if (!roleplays._videos) roleplays._videos = {};
+            roleplays._videos[`${scenario}/${sIdx}`] = `img/roleplay/${scenario}/${d}/${mp4}`;
+          }
+        }
+      });
       if (sessions.length > 0) roleplays[scenario] = sessions;
     } else if (directPhotos.length > 0) {
       // Single session: photos directly in scenario folder
       roleplays[scenario] = [directPhotos];
     }
   });
-  Object.keys(roleplays).forEach(k => { roleplays[k] = roleplays[k].filter(Boolean); });
+  Object.keys(roleplays).forEach(k => { if (Array.isArray(roleplays[k])) roleplays[k] = roleplays[k].filter(Boolean); });
   fs.writeFileSync(path.join(__dirname, 'roleplay.json'), JSON.stringify(roleplays, null, 2));
   console.log(`  roleplay.json → ${Object.keys(roleplays).length} scenarios  ✓ auto-synced`);
 
