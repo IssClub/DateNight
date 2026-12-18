@@ -12,7 +12,7 @@ index.html        ← build output (נוצר אוטומטית)
 build.js          ← מקמפל src.html → index.html + מסנכרן roleplay.json + gifs.json
 rp-edit.html      ← עריכת תרחישי roleplay (שומר דרך GitHub API)
 roleplay.json     ← auto-generated מ-img/roleplay/ בכל build
-roleplay-meta.json← טקסטים מותאמים אישית לתרחישים + _token ל-PAT
+roleplay-meta.json← טקסטים מותאמים אישית לתרחישים
 gifs.json         ← auto-generated מ-GIF/ בכל build
 sync-images.bat   ← סקריפט לסנכרון תמונות חדשות (דאבל-קליק)
 ```
@@ -79,7 +79,7 @@ GIF/<category>/                   → קטגוריית GIF
 ## קבצי עריכה
 - `rp-edit.html` — עריכת תרחישי roleplay. שומר ב-GitHub דרך PAT.
   - encoding: `btoa(unescape(encodeURIComponent(...)))` / `decodeURIComponent(escape(atob(...)))`
-  - PAT מאוחסן ב-`roleplay-meta.json` תחת מפתח `_token` (מסונכרן לכל מכשיר)
+  - PAT נשמר רק ב-localStorage של הדפדפן. **אסור לשמור אותו בקובץ בריפו** (גם לא מקודד)
   - טוען `roleplay-meta.json` דרך **GitHub API** (לא CDN) — תמיד עדכני
   - **לא לדחוף `roleplay-meta.json` מהטרמינל** — ידרוס עריכות ו-token שנשמרו דרך rp-edit.html
 
