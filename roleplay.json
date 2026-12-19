@@ -35,9 +35,10 @@
     "bdsm/0": "img/roleplay/bdsm/1/Vid.mp4",
     "detective/1": "img/roleplay/detective/2/Vid.mp4",
     "phone/0": "img/roleplay/phone/1/phone.mp4",
-    "pornstars/2": "img/roleplay/pornstars/3/Video.mp4",
+    "pornstars/1": "img/roleplay/pornstars/3/Video.mp4",
     "strangers/0": "img/roleplay/strangers/1/Stranger.mp4",
     "stripper/0": "img/roleplay/stripper/1/11.mp4",
+    "therapist/0": "img/roleplay/therapist/1/vid.mp4",
     "therapist/1": "img/roleplay/therapist/2/Thera.mp4",
     "voyeur/0": "img/roleplay/voyeur/1/shop.mp4"
   },
@@ -215,7 +216,9 @@
       "img/roleplay/flight/1/04.jpg",
       "img/roleplay/flight/1/05.jpg",
       "img/roleplay/flight/1/06.jpg",
-      "img/roleplay/flight/1/07.jpg"
+      "img/roleplay/flight/1/07.jpg",
+      "img/roleplay/flight/1/08.jpg",
+      "img/roleplay/flight/1/09.jpg"
     ],
     [
       "img/roleplay/flight/2/01.jpg",
@@ -246,9 +249,7 @@
       "img/roleplay/flight/4/04.jpg",
       "img/roleplay/flight/4/05.jpg",
       "img/roleplay/flight/4/06.jpg",
-      "img/roleplay/flight/4/07.jpg",
-      "img/roleplay/flight/4/08.jpg",
-      "img/roleplay/flight/4/09.jpg"
+      "img/roleplay/flight/4/07.jpg"
     ]
   ],
   "lawyer": [
@@ -477,16 +478,6 @@
       "img/roleplay/pornstars/1/15.png"
     ],
     [
-      "img/roleplay/pornstars/2/01.png",
-      "img/roleplay/pornstars/2/02.png",
-      "img/roleplay/pornstars/2/03.png",
-      "img/roleplay/pornstars/2/04.png",
-      "img/roleplay/pornstars/2/05.png",
-      "img/roleplay/pornstars/2/06.png",
-      "img/roleplay/pornstars/2/07.png",
-      "img/roleplay/pornstars/2/08.png"
-    ],
-    [
       "img/roleplay/pornstars/3/00.png",
       "img/roleplay/pornstars/3/01.png",
       "img/roleplay/pornstars/3/02.png",
@@ -696,13 +687,7 @@
       "img/roleplay/therapist/1/05.png",
       "img/roleplay/therapist/1/06.png",
       "img/roleplay/therapist/1/07.png",
-      "img/roleplay/therapist/1/08.png",
-      "img/roleplay/therapist/1/09.png",
-      "img/roleplay/therapist/1/10.png",
-      "img/roleplay/therapist/1/11.png",
-      "img/roleplay/therapist/1/12.png",
-      "img/roleplay/therapist/1/13.png",
-      "img/roleplay/therapist/1/14.png"
+      "img/roleplay/therapist/1/08.png"
     ],
     [
       "img/roleplay/therapist/2/01.png",
@@ -716,6 +701,22 @@
       "img/roleplay/therapist/2/09.png",
       "img/roleplay/therapist/2/10.png",
       "img/roleplay/therapist/2/11.png"
+    ],
+    [
+      "img/roleplay/therapist/3/01.png",
+      "img/roleplay/therapist/3/02.png",
+      "img/roleplay/therapist/3/03.png",
+      "img/roleplay/therapist/3/04.png",
+      "img/roleplay/therapist/3/05.png",
+      "img/roleplay/therapist/3/06.png",
+      "img/roleplay/therapist/3/07.png",
+      "img/roleplay/therapist/3/08.png",
+      "img/roleplay/therapist/3/09.png",
+      "img/roleplay/therapist/3/10.png",
+      "img/roleplay/therapist/3/11.png",
+      "img/roleplay/therapist/3/12.png",
+      "img/roleplay/therapist/3/13.png",
+      "img/roleplay/therapist/3/14.png"
     ]
   ],
   "voyeur": [
